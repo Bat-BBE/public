@@ -1,0 +1,2502 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#fff0f7" />
+    <title>Эрхийн бичиг 💌</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        font-family:
+          "Nunito",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        --page-bg: #f5f0f8;
+        background: linear-gradient(
+          135deg,
+          #fff0f7 0%,
+          #f5f0ff 50%,
+          #f0f5ff 100%
+        );
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: max(1rem, env(safe-area-inset-top, 0px))
+          max(1rem, env(safe-area-inset-right, 0px))
+          max(1.5rem, env(safe-area-inset-bottom, 0px))
+          max(1rem, env(safe-area-inset-left, 0px));
+      }
+
+      .page {
+        max-width: 600px;
+        margin: 0 auto;
+        width: 100%;
+        animation: pageIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      @keyframes pageIn {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      #confetti-root {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 60;
+        overflow: hidden;
+      }
+      .confetti-piece {
+        position: absolute;
+        top: -16px;
+        width: 9px;
+        height: 12px;
+        border-radius: 2px;
+        opacity: 0.95;
+        animation: confettiFall linear forwards;
+      }
+      @keyframes confettiFall {
+        to {
+          transform: translateY(110vh) translateX(var(--drift, 0px))
+            rotate(640deg);
+          opacity: 0.35;
+        }
+      }
+      .confetti-piece.confetti-burst {
+        animation: confettiMini 1.05s cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
+        top: 6vh;
+      }
+      @keyframes confettiMini {
+        to {
+          transform: translateY(48vh) translateX(var(--drift, 0px))
+            rotate(380deg);
+          opacity: 0;
+        }
+      }
+
+      .login-gate {
+        position: fixed;
+        inset: 0;
+        z-index: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: max(1.25rem, env(safe-area-inset-top, 12px))
+          max(1rem, env(safe-area-inset-right, 12px))
+          max(1.25rem, env(safe-area-inset-bottom, 12px))
+          max(1rem, env(safe-area-inset-left, 12px));
+        background: linear-gradient(
+          145deg,
+          rgba(255, 245, 249, 0.78) 0%,
+          rgba(243, 232, 255, 0.78) 45%,
+          rgba(232, 244, 252, 0.78) 100%
+        );
+        backdrop-filter: blur(18px) saturate(1.08);
+        -webkit-backdrop-filter: blur(18px) saturate(1.08);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      @supports not (backdrop-filter: blur(1px)) {
+        .login-gate {
+          background: linear-gradient(
+            145deg,
+            #fff5f9 0%,
+            #f3e8ff 45%,
+            #e8f4fc 100%
+          );
+        }
+      }
+      .login-gate[hidden] {
+        display: none !important;
+      }
+      .login-card {
+        width: 100%;
+        max-width: 420px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 22px;
+        padding: 1.75rem 1.35rem 1.6rem;
+        box-shadow:
+          0 16px 48px rgba(80, 40, 90, 0.12),
+          0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+        border: 1px solid rgba(192, 56, 106, 0.12);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+      .login-card h1 {
+        font-family: "Fraunces", Georgia, "Times New Roman", serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        text-align: center;
+        color: #3d2a38;
+        margin-bottom: 0.35rem;
+        letter-spacing: -0.02em;
+        line-height: 1.3;
+      }
+      .login-lead {
+        font-size: 13px;
+        line-height: 1.55;
+        color: #7a6578;
+        text-align: center;
+        margin-bottom: 1.25rem;
+      }
+      .login-field {
+        margin-bottom: 14px;
+      }
+      .login-field label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #5c4a58;
+        margin-bottom: 6px;
+        letter-spacing: 0.02em;
+      }
+      .login-field input {
+        width: 100%;
+        min-height: 52px;
+        padding: 14px 16px;
+        font-size: 16px;
+        border-radius: 14px;
+        border: 2px solid rgba(0, 0, 0, 0.08);
+        font-family: inherit;
+        background: #fff;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .login-field input:focus {
+        outline: none;
+      }
+      .login-field input:focus-visible {
+        border-color: rgba(192, 56, 106, 0.45);
+        box-shadow:
+          0 0 0 3px #fff,
+          0 0 0 6px rgba(192, 56, 106, 0.38);
+      }
+      .login-submit {
+        width: 100%;
+        min-height: 54px;
+        margin-top: 8px;
+        border: none;
+        border-radius: 14px;
+        font-size: 17px;
+        font-weight: 700;
+        font-family: inherit;
+        color: #fff;
+        background: linear-gradient(135deg, #c0386a 0%, #8b3a8a 100%);
+        cursor: pointer;
+        box-shadow: 0 6px 24px rgba(192, 56, 106, 0.35);
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+      .login-submit:active {
+        transform: scale(0.98);
+      }
+      .login-submit:focus-visible {
+        outline: none;
+        box-shadow:
+          0 6px 24px rgba(192, 56, 106, 0.35),
+          0 0 0 3px #fff,
+          0 0 0 6px rgba(192, 56, 106, 0.45);
+      }
+      .login-error {
+        margin-top: 12px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: rgba(254, 242, 242, 0.95);
+        border: 1px solid rgba(220, 80, 80, 0.25);
+        color: #9b2c2c;
+        font-size: 13px;
+        line-height: 1.55;
+        display: none;
+      }
+      .login-error.show {
+        display: block;
+      }
+      .main-app[hidden] {
+        display: none !important;
+      }
+
+      .cover-greeting {
+        font-family: "Fraunces", Georgia, "Times New Roman", serif;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: #c0386a;
+        margin: 0.5rem 0 0;
+        letter-spacing: -0.01em;
+      }
+
+      /* Нээгдсэн эрх — илүү тод харагдах */
+      .coupon-ticket-unlocked {
+        box-shadow:
+          0 14px 48px rgba(38, 22, 48, 0.13),
+          0 0 0 1px rgba(255, 255, 255, 0.65) inset,
+          0 0 32px rgba(192, 56, 106, 0.08);
+      }
+      .coupon-note-card {
+        margin-top: 12px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        border: 2px dashed rgba(0, 0, 0, 0.1);
+        background: rgba(255, 255, 255, 0.55);
+        text-align: left;
+      }
+      .coupon-note-title {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+        opacity: 0.85;
+      }
+      .coupon-note-body {
+        font-size: 13px;
+        line-height: 1.55;
+        color: #4a3d46;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .coupon-note-empty {
+        opacity: 0.55;
+        font-style: italic;
+      }
+
+      .reveal-note-section {
+        width: 100%;
+        text-align: left;
+        margin: 1rem 0 0;
+      }
+      .reveal-note-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #5a4a58;
+        margin-bottom: 8px;
+      }
+      .reveal-note-input {
+        width: 100%;
+        min-height: 120px;
+        padding: 14px 14px;
+        font-size: 16px;
+        line-height: 1.5;
+        border-radius: 14px;
+        border: 2px solid rgba(0, 0, 0, 0.1);
+        font-family: inherit;
+        resize: vertical;
+        margin-bottom: 10px;
+      }
+      .reveal-note-input:focus {
+        outline: none;
+      }
+      .reveal-note-input:focus-visible {
+        border-color: rgba(192, 56, 106, 0.4);
+        box-shadow:
+          0 0 0 3px #fff,
+          0 0 0 6px rgba(192, 56, 106, 0.32);
+      }
+      .btn-note-save {
+        width: 100%;
+        min-height: 50px;
+        border: none;
+        border-radius: 14px;
+        font-size: 15px;
+        font-weight: 700;
+        color: #fff;
+        font-family: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+      .btn-note-save:focus-visible {
+        outline: none;
+        box-shadow:
+          0 0 0 3px #fff,
+          0 0 0 6px rgba(192, 56, 106, 0.45);
+      }
+      .footer-logout-wrap {
+        margin-top: 1rem;
+      }
+      .footer-logout {
+        background: transparent;
+        border: none;
+        color: #a08090;
+        font-size: 12px;
+        text-decoration: underline;
+        cursor: pointer;
+        padding: 8px;
+        font-family: inherit;
+        border-radius: 8px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .footer-logout:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(192, 56, 106, 0.35);
+      }
+
+      /* ── Cover ── */
+      .cover {
+        background: #fff;
+        border-radius: 24px;
+        padding: 2.5rem 2rem 2rem;
+        text-align: center;
+        margin-bottom: 1.25rem;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #ffd6e7;
+        box-shadow:
+          0 4px 24px rgba(200, 80, 120, 0.08),
+          0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+        animation: coverGlow 4s ease-in-out infinite alternate;
+      }
+      @keyframes coverGlow {
+        from {
+          box-shadow:
+            0 4px 24px rgba(200, 80, 120, 0.08),
+            0 0 0 1px rgba(255, 255, 255, 0.8) inset,
+            0 0 40px rgba(255, 105, 180, 0.12);
+        }
+        to {
+          box-shadow:
+            0 8px 40px rgba(192, 56, 106, 0.14),
+            0 0 0 1px rgba(255, 255, 255, 0.8) inset,
+            0 0 56px rgba(167, 139, 250, 0.18);
+        }
+      }
+      .cover-badge {
+        font-family: "Times New Roman", serif;
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #fff0f7, #f5e8ff);
+        border: 1px solid rgba(192, 56, 106, 0.22);
+        color: #a02858;
+        margin-bottom: 0.85rem;
+        position: relative;
+        z-index: 2;
+        box-shadow: 0 2px 12px rgba(192, 56, 106, 0.1);
+      }
+      .cover-sparkles {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+      .cover-sparkles span {
+        position: absolute;
+        font-size: 14px;
+        opacity: 0.35;
+        animation: sparkleFloat 5s ease-in-out infinite;
+      }
+      .cover-sparkles span:nth-child(1) {
+        left: 8%;
+        top: 18%;
+        animation-delay: 0s;
+      }
+      .cover-sparkles span:nth-child(2) {
+        right: 10%;
+        top: 22%;
+        animation-delay: 0.7s;
+      }
+      .cover-sparkles span:nth-child(3) {
+        left: 15%;
+        bottom: 20%;
+        animation-delay: 1.2s;
+      }
+      .cover-sparkles span:nth-child(4) {
+        right: 14%;
+        bottom: 26%;
+        animation-delay: 2s;
+      }
+      .cover-sparkles span:nth-child(5) {
+        left: 45%;
+        top: 8%;
+        animation-delay: 0.4s;
+      }
+      @keyframes sparkleFloat {
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+          opacity: 0.25;
+        }
+        50% {
+          transform: translateY(-6px) scale(1.15);
+          opacity: 0.55;
+        }
+      }
+      .cover::before {
+        content: "";
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: #ffe0ef;
+        opacity: 0.45;
+      }
+      .cover::after {
+        content: "";
+        position: absolute;
+        bottom: -40px;
+        left: -40px;
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        background: #ead8ff;
+        opacity: 0.4;
+      }
+      .cover-icon {
+        font-size: 58px;
+        display: block;
+        margin-bottom: 0.65rem;
+        position: relative;
+        z-index: 2;
+        filter: drop-shadow(0 4px 12px rgba(192, 56, 106, 0.2));
+        animation: iconPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
+      }
+      @keyframes iconPop {
+        from {
+          transform: scale(0.6) rotate(-8deg);
+          opacity: 0;
+        }
+      }
+      .cover-title {
+        font-family: "Fraunces", Georgia, "Times New Roman", serif;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 0.45rem;
+        position: relative;
+        z-index: 2;
+        line-height: 1.2;
+        background: linear-gradient(
+          110deg,
+          #c0386a 0%,
+          #9333ea 45%,
+          #db2777 55%,
+          #c0386a 100%
+        );
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: titleShine 5s ease-in-out infinite;
+      }
+      @keyframes titleShine {
+        0%,
+        100% {
+          background-position: 0% center;
+        }
+        50% {
+          background-position: 100% center;
+        }
+      }
+      @supports not (background-clip: text) {
+        .cover-title {
+          color: #c0386a;
+          background: none;
+        }
+      }
+      .cover-sub {
+        font-size: 14px;
+        color: #8a4060;
+        font-style: italic;
+        position: relative;
+        z-index: 2;
+        line-height: 1.55;
+        max-width: 26rem;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .cover-sub strong {
+        font-style: normal;
+        font-weight: 700;
+        color: #c0386a;
+      }
+
+      /* ── Steps (scroll on narrow phones) ── */
+      .steps-wrap {
+        margin-bottom: 1rem;
+        position: relative;
+      }
+      .steps {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        margin-bottom: 0.35rem;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 6px 4px 10px;
+        mask-image: linear-gradient(
+          90deg,
+          transparent 0,
+          #000 12px,
+          #000 calc(100% - 12px),
+          transparent 100%
+        );
+      }
+      .steps::-webkit-scrollbar {
+        display: none;
+      }
+      .steps-hint {
+        font-size: 11px;
+        color: #b898a8;
+        text-align: center;
+        line-height: 1.35;
+        padding: 0 0.5rem;
+      }
+      .steps-flair {
+        font-size: 12px;
+        color: #9a7090;
+        text-align: center;
+        line-height: 1.4;
+        margin-top: 0.35rem;
+        padding: 0 0.75rem;
+        font-style: italic;
+      }
+      .steps-progress-bar {
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(192, 56, 106, 0.12);
+        margin-bottom: 0.65rem;
+        overflow: hidden;
+      }
+      .steps-progress-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #e0709a, #c0386a);
+        transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .steps-progress-fill.celebrate {
+        animation: progressCelebrate 0.75s ease both;
+      }
+      @keyframes progressCelebrate {
+        0% {
+          filter: brightness(1);
+        }
+        40% {
+          filter: brightness(1.25) saturate(1.15);
+          box-shadow: 0 0 16px rgba(224, 112, 154, 0.55);
+        }
+        100% {
+          filter: brightness(1);
+        }
+      }
+      .steps-status {
+        font-size: 13px;
+        font-weight: 600;
+        color: #6a3a52;
+        text-align: center;
+        line-height: 1.45;
+        margin-bottom: 0.35rem;
+        padding: 0 0.35rem;
+        min-height: 2.6em;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        justify-content: center;
+      }
+      .step-dot {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 600;
+        border: 2px solid #e0c8d8;
+        background: #fff;
+        color: #b8a0b8;
+        transition: all 0.35s;
+        flex-shrink: 0;
+      }
+      .step-dot.done {
+        background: #ffd6e7;
+        border-color: #c0386a;
+        color: #c0386a;
+      }
+      .step-dot.active {
+        background: #c0386a;
+        border-color: #c0386a;
+        color: #fff;
+        box-shadow: 0 0 0 4px #ffe0ef;
+        animation: stepPulse 2.2s ease-in-out infinite;
+      }
+      @keyframes stepPulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 4px #ffe0ef;
+        }
+        50% {
+          box-shadow: 0 0 0 6px rgba(255, 224, 239, 0.65);
+        }
+      }
+      .step-line {
+        height: 2px;
+        width: 24px;
+        background: #e0c8d8;
+        flex-shrink: 0;
+        transition: background 0.35s;
+      }
+      .step-line.done {
+        background: #e0709a;
+      }
+
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(45, 18, 38, 0.4);
+        backdrop-filter: blur(14px) saturate(1.06);
+        -webkit-backdrop-filter: blur(14px) saturate(1.06);
+        z-index: 400;
+        box-sizing: border-box;
+        width: 100%;
+        height: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        min-height: -webkit-fill-available;
+        overflow: hidden;
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      /* body-ийн шууд хүүхэд — .page-ийн animation/transform нь эцэг fixed-ийг эвддэг тул гадуур гаргасан */
+      .modal-overlay.show {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: max(0.75rem, env(safe-area-inset-top, 0px))
+          max(0.75rem, env(safe-area-inset-right, 0px))
+          max(0.75rem, env(safe-area-inset-bottom, 0px))
+          max(0.75rem, env(safe-area-inset-left, 0px));
+      }
+      .modal-box {
+        position: relative;
+        z-index: 101;
+        box-sizing: border-box;
+        background: rgba(255, 255, 255, 0.97);
+        border-radius: 20px;
+        padding: 3rem 1.75rem 2rem;
+        width: min(
+          400px,
+          calc(
+            100vw - 1.5rem - env(safe-area-inset-left, 0px) -
+              env(safe-area-inset-right, 0px)
+          )
+        );
+        max-width: 400px;
+        max-height: min(
+          640px,
+          calc(
+            100dvh - env(safe-area-inset-top, 0px) -
+              env(safe-area-inset-bottom, 0px) - 2rem
+          )
+        );
+        max-height: min(
+          700px,
+          calc(
+            100svh - env(safe-area-inset-top, 0px) -
+              env(safe-area-inset-bottom, 0px) - 2rem
+          )
+        );
+        overflow-x: hidden;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        box-shadow: 0 8px 40px rgba(80, 20, 50, 0.18);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        overscroll-behavior: contain;
+        touch-action: manipulation;
+        flex-shrink: 1;
+      }
+      #modal-body {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+      }
+      @supports not (backdrop-filter: blur(1px)) {
+        .modal-overlay {
+          background: rgba(80, 20, 50, 0.45);
+        }
+        .modal-box {
+          background: #fff;
+        }
+      }
+      .modal-close {
+        position: absolute;
+        top: max(12px, env(safe-area-inset-top, 0px));
+        right: max(14px, env(safe-area-inset-right, 0px));
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.9);
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 18px;
+        color: #908090;
+        line-height: 1;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .modal-close:focus-visible {
+        outline: none;
+        box-shadow:
+          0 0 0 3px #fff,
+          0 0 0 6px rgba(192, 56, 106, 0.42);
+      }
+      .modal-icon {
+        font-size: 44px;
+        text-align: center;
+        display: block;
+        margin-bottom: 0.75rem;
+      }
+      .modal-overlay.show .modal-icon {
+        animation: iconBounceIn 0.55s cubic-bezier(0.34, 1.25, 0.64, 1) both;
+      }
+      @keyframes iconBounceIn {
+        from {
+          opacity: 0;
+          transform: scale(0.5) rotate(-12deg);
+        }
+      }
+      .quiz-badge {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 6px 12px;
+        border-radius: 999px;
+        margin-bottom: 0.75rem;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+      }
+      .modal-q {
+        font-family: "Fraunces", Georgia, "Times New Roman", serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 0.45rem;
+        color: #2a1a2a;
+        line-height: 1.35;
+      }
+      .modal-q-sub {
+        font-size: 14px;
+        line-height: 1.55;
+        color: #7a6272;
+        margin-bottom: 1.1rem;
+      }
+      .modal-hint {
+        font-size: 12px;
+        margin-bottom: 1rem;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.04);
+        line-height: 1.45;
+      }
+      .quiz-opts {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .opt {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        text-align: left;
+        background: #fdf5f8;
+        border: 1.5px solid #f0d0e0;
+        border-radius: 14px;
+        padding: 12px 14px;
+        min-height: 52px;
+        cursor: pointer;
+        font-size: 15px;
+        color: #3a1a2a;
+        transition:
+          border-color 0.2s,
+          background 0.2s,
+          transform 0.12s;
+        font-family: inherit;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        animation: optReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      }
+      .opt:active:not(:disabled) {
+        transform: scale(0.99);
+      }
+      .opt-key {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 800;
+        background: rgba(0, 0, 0, 0.06);
+        color: #5a4a58;
+        flex-shrink: 0;
+        transition: inherit;
+      }
+      .opt-txt {
+        flex: 1;
+        min-width: 0;
+        line-height: 1.35;
+      }
+      @keyframes optReveal {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+      }
+      .opt:hover:not(:disabled) {
+        border-color: #c0386a;
+        background: #fff0f7;
+      }
+      .opt.ok {
+        background: #f0fdf4;
+        border-color: #22c55e;
+        color: #166534;
+        font-weight: 600;
+      }
+      .opt.ok .opt-key {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .opt.no {
+        background: #fef2f2;
+        border-color: #fecaca;
+        color: #991b1b;
+        opacity: 1;
+      }
+      .opt.no .opt-key {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .opt:disabled {
+        cursor: default;
+      }
+      .opt:focus-visible:not(:disabled) {
+        outline: none;
+        box-shadow:
+          0 0 0 3px #fff,
+          0 0 0 6px rgba(192, 56, 106, 0.4);
+      }
+      .quiz-feedback {
+        min-height: 1.25rem;
+        font-size: 13px;
+        font-weight: 600;
+        text-align: center;
+        margin-top: 0.75rem;
+        color: #c0386a;
+      }
+      .quiz-feedback.ok {
+        color: #166534;
+      }
+      #modal-body.quiz-shake {
+        animation: quizShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      }
+      @keyframes quizShake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20%,
+        60% {
+          transform: translateX(-8px);
+        }
+        40%,
+        80% {
+          transform: translateX(8px);
+        }
+      }
+      .reveal-icon {
+        font-size: 48px;
+        text-align: center;
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+      .modal-overlay.show .reveal-icon {
+        animation: revealPop 0.6s cubic-bezier(0.34, 1.2, 0.64, 1) 0.06s both;
+      }
+      @keyframes revealPop {
+        from {
+          opacity: 0;
+          transform: scale(0.65) translateY(12px);
+        }
+      }
+      .reveal-title {
+        font-family: "Fraunces", Georgia, "Times New Roman", serif;
+        font-size: 22px;
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 0.5rem;
+      }
+      .reveal-desc {
+        font-size: 14px;
+        line-height: 1.7;
+        text-align: center;
+        color: #5a3a4a;
+        margin-bottom: 1rem;
+      }
+      .reveal-belated {
+        font-size: 13px;
+        line-height: 1.55;
+        text-align: center;
+        color: #8a5070;
+        font-weight: 600;
+        margin-bottom: 1.25rem;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(255, 240, 247, 0.9);
+        border: 1px solid rgba(192, 56, 106, 0.12);
+      }
+      .reveal-choice {
+        font-size: 15px;
+        line-height: 1.65;
+        text-align: center;
+        font-weight: 600;
+        color: #3d2a35;
+        margin: 0 0 1rem;
+        padding: 14px 14px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 2px dashed rgba(192, 56, 106, 0.2);
+      }
+      .reveal-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        margin-top: 0.25rem;
+      }
+      .btn-ghost {
+        width: 100%;
+        padding: 14px 14px;
+        min-height: 48px;
+        border-radius: 14px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+        background: rgba(255, 255, 255, 0.85);
+        border: 2px solid rgba(0, 0, 0, 0.12);
+        color: #5a3a4a;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+      .btn-ghost:focus-visible {
+        outline: none;
+        border-color: rgba(192, 56, 106, 0.45);
+        box-shadow: 0 0 0 3px rgba(255, 182, 210, 0.45);
+      }
+      .btn-use {
+        width: 100%;
+        padding: 16px 14px;
+        min-height: 52px;
+        border: none;
+        border-radius: 14px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+        transition: opacity 0.2s;
+        letter-spacing: 0.01em;
+        color: #fff;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+      .btn-use:hover {
+        opacity: 0.87;
+      }
+      .btn-use:focus-visible {
+        outline: none;
+        box-shadow:
+          0 0 0 3px #fff,
+          0 0 0 6px rgba(192, 56, 106, 0.45);
+      }
+
+      .coupon {
+        margin-bottom: 1.35rem;
+        position: relative;
+        animation: couponBobIn 0.68s cubic-bezier(0.34, 1.12, 0.64, 1) backwards;
+        animation-delay: var(--stagger, 0s);
+      }
+      @keyframes couponBobIn {
+        from {
+          opacity: 0;
+          transform: translateY(22px) scale(0.96);
+        }
+      }
+      .coupon-ticket {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 92px;
+        align-items: stretch;
+        border-radius: 18px;
+        overflow: hidden;
+        position: relative;
+        box-shadow:
+          0 12px 42px rgba(38, 22, 48, 0.12),
+          0 3px 10px rgba(38, 22, 48, 0.05),
+          inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.58);
+        transition:
+          box-shadow 0.35s ease,
+          transform 0.28s ease,
+          border-color 0.3s ease;
+      }
+      .coupon:hover .coupon-ticket {
+        transform: translateY(-2px);
+        box-shadow:
+          0 16px 48px rgba(38, 22, 48, 0.14),
+          0 4px 14px rgba(38, 22, 48, 0.07),
+          inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      }
+      .coupon.is-current .coupon-ticket {
+        box-shadow:
+          0 18px 52px rgba(192, 56, 106, 0.24),
+          0 5px 16px rgba(192, 56, 106, 0.1),
+          inset 0 1px 0 rgba(255, 255, 255, 0.75);
+        border-color: rgba(192, 56, 106, 0.38);
+        transform: translateY(-3px);
+      }
+      .coupon.used-card .coupon-ticket {
+        opacity: 0.93;
+        filter: saturate(0.9);
+      }
+      .coupon-ticket-locked {
+        border-color: rgba(0, 0, 0, 0.06);
+        box-shadow: 0 8px 28px rgba(38, 22, 48, 0.07);
+      }
+      .coupon-ticket-locked[role="button"] {
+        cursor: pointer;
+      }
+      .coupon-ticket-locked[role="button"]:focus-visible {
+        outline: none;
+        box-shadow:
+          0 8px 28px rgba(38, 22, 48, 0.07),
+          0 0 0 3px #fff,
+          0 0 0 6px rgba(192, 56, 106, 0.38);
+      }
+      .ticket-main {
+        position: relative;
+        min-width: 0;
+        padding: 0;
+      }
+      .ticket-main-locked {
+        background: linear-gradient(
+          145deg,
+          #f3f0f8 0%,
+          #ebe7f2 50%,
+          #f5f2fa 100%
+        ) !important;
+      }
+      .ticket-frame {
+        margin: 13px 12px 13px 15px;
+        padding: 1rem 1rem 0.85rem;
+        border: 2px solid rgba(255, 255, 255, 0.78);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.28);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.65),
+          0 4px 20px rgba(255, 255, 255, 0.12);
+        position: relative;
+      }
+      .ticket-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        position: relative;
+      }
+      .ticket-copy {
+        flex: 1;
+        min-width: 0;
+      }
+      .ticket-foot {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px dashed rgba(0, 0, 0, 0.11);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .ticket-btns {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+      }
+      .ticket-stub {
+        position: relative;
+        --stub-accent: #c0386a;
+        background: linear-gradient(
+          185deg,
+          rgba(255, 255, 255, 0.98) 0%,
+          rgba(248, 246, 252, 1) 45%,
+          rgba(238, 235, 245, 1) 100%
+        );
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+        padding: 16px 7px;
+      }
+      .ticket-stub::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 16px;
+        bottom: 16px;
+        width: 14px;
+        transform: translateX(-50%);
+        background: radial-gradient(
+            circle at 50% 5px,
+            var(--page-bg) 4.5px,
+            transparent 5px
+          )
+          0 0 / 14px 14px repeat-y;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .ticket-stub-locked .ticket-stub-stars {
+        opacity: 0.38;
+      }
+      .ticket-stub-stars {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        font-size: 12px;
+        line-height: 1;
+        color: var(--stub-accent);
+        opacity: 0.92;
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.07));
+        z-index: 2;
+      }
+      .ticket-stub-stars span {
+        display: block;
+        text-align: center;
+        transform: scaleX(0.88);
+      }
+      .ticket-stub-label {
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #8a7a96;
+        opacity: 0.85;
+        z-index: 2;
+      }
+      .ticket-stub-seq {
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        color: #5c4f68;
+        opacity: 0.78;
+        z-index: 2;
+      }
+      .ticket-stub-mark {
+        font-size: 22px;
+        line-height: 1;
+        z-index: 2;
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.06));
+      }
+      .coupon.is-current .ticket-frame {
+        padding-top: 2.4rem;
+      }
+      .coupon-ribbon {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        right: auto;
+        z-index: 3;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.94);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      }
+      .coupon-fulfill-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 4;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        padding: 5px 11px;
+        border-radius: 999px;
+        line-height: 1.2;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+        pointer-events: none;
+      }
+      .coupon-fulfill-badge.done {
+        background: rgba(220, 252, 231, 0.96);
+        color: #166534;
+        border: 1px solid rgba(34, 197, 94, 0.4);
+      }
+      .coupon-fulfill-badge.pending {
+        background: rgba(255, 255, 255, 0.94);
+        color: #6b5f78;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+      }
+      .coupon-head-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+        margin-bottom: 2px;
+      }
+      .coupon-serial {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        opacity: 0.5;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .coupon-circ {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        flex-shrink: 0;
+        border: 2px solid rgba(255, 255, 255, 0.75);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      }
+      .coupon.is-current .coupon-circ {
+        animation: emojiWiggle 2.8s ease-in-out infinite;
+      }
+      @keyframes emojiWiggle {
+        0%,
+        100% {
+          transform: rotate(0deg) scale(1);
+        }
+        25% {
+          transform: rotate(-4deg) scale(1.03);
+        }
+        75% {
+          transform: rotate(4deg) scale(1.03);
+        }
+      }
+      .coupon-num {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        margin-bottom: 3px;
+        text-transform: uppercase;
+        opacity: 0.65;
+      }
+      .coupon-title {
+        font-family: "Fraunces", Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 4px;
+        letter-spacing: -0.02em;
+      }
+      .coupon-desc {
+        font-size: 13px;
+        line-height: 1.62;
+        opacity: 0.78;
+      }
+      .coupon-status {
+        font-size: 12px;
+        opacity: 0.62;
+        line-height: 1.45;
+      }
+      .coupon-btn {
+        padding: 12px 20px;
+        min-height: 46px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        font-family: inherit;
+        transition:
+          opacity 0.2s,
+          transform 0.12s;
+        color: #fff;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+      .coupon-btn:focus-visible {
+        outline: none;
+        box-shadow:
+          0 0 0 3px #fff,
+          0 0 0 6px rgba(192, 56, 106, 0.45);
+      }
+      .coupon-btn:active {
+        transform: scale(0.98);
+      }
+      .coupon-btn:hover {
+        opacity: 0.85;
+      }
+      .coupon-btn-secondary {
+        font-weight: 600;
+      }
+      .coupon-btn.outline {
+        background: rgba(0, 0, 0, 0.08) !important;
+        color: inherit !important;
+      }
+
+      /* locked — агуулга ticket-frame дотор */
+      .coupon-locked-inner {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .coupon-locked-inner .lock-ico {
+        font-size: 22px;
+        line-height: 1;
+        flex-shrink: 0;
+        opacity: 0.85;
+      }
+      .coupon-locked-inner .lock-txt {
+        font-size: 13px;
+        line-height: 1.55;
+        color: #6b5f78;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .used-stamp {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-12deg);
+        border: 2.5px solid;
+        font-size: clamp(11px, 3.2vw, 14px);
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 8px;
+        opacity: 0.72;
+        pointer-events: none;
+        max-width: 86%;
+        text-align: center;
+        white-space: nowrap;
+        background: rgba(255, 255, 255, 0.72);
+        letter-spacing: 0.04em;
+        z-index: 4;
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 2rem;
+        padding-bottom: 1rem;
+        font-size: 13px;
+        color: #c08098;
+      }
+      .save-toast {
+        position: fixed;
+        left: 50%;
+        bottom: max(1.25rem, env(safe-area-inset-bottom, 12px));
+        transform: translateX(-50%) translateY(120%);
+        background: rgba(42, 26, 42, 0.92);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 12px 18px;
+        border-radius: 16px;
+        z-index: 200;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.25s ease;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+        max-width: min(92vw, 360px);
+        white-space: normal;
+        text-align: center;
+        line-height: 1.45;
+        hyphens: auto;
+      }
+      .save-toast.toast-compact {
+        border-radius: 999px;
+        white-space: nowrap;
+        max-width: calc(100vw - 2rem);
+        padding: 10px 18px;
+      }
+      .save-toast.show {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+      }
+
+      @media (max-width: 480px) {
+        .cover {
+          border-radius: 20px;
+          padding: 1.75rem 1.25rem 1.5rem;
+        }
+        .cover-title {
+          font-size: 24px;
+        }
+        .cover-sub {
+          font-size: 13px;
+          padding: 0 0.25rem;
+        }
+        .coupon-ticket {
+          grid-template-columns: 1fr;
+        }
+        .ticket-stub {
+          flex-direction: row;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 14px 20px;
+          padding: 12px 14px 14px;
+          border-top: 2px dashed rgba(0, 0, 0, 0.09);
+        }
+        .ticket-stub::before {
+          display: none;
+        }
+        .ticket-stub-stars {
+          flex-direction: row;
+          gap: 4px;
+        }
+        .ticket-frame {
+          margin: 12px 11px 12px 11px;
+          padding: 1rem 0.95rem 0.85rem;
+        }
+        .ticket-row {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+        .coupon-head-row {
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+        }
+        .coupon-circ {
+          width: 62px;
+          height: 62px;
+          font-size: 30px;
+        }
+        .coupon-title {
+          font-size: 18px;
+        }
+        .coupon-desc {
+          font-size: 14px;
+        }
+        .coupon-status {
+          text-align: center;
+          font-size: 13px;
+        }
+        .coupon-btn {
+          width: 100%;
+          justify-content: center;
+        }
+        .modal-overlay.show {
+          padding: max(0.5rem, env(safe-area-inset-top, 0px))
+            max(0.5rem, env(safe-area-inset-right, 0px))
+            max(0.5rem, env(safe-area-inset-bottom, 0px))
+            max(0.5rem, env(safe-area-inset-left, 0px));
+        }
+        .modal-box {
+          border-radius: 20px;
+          width: min(
+            400px,
+            calc(
+              100vw - 1rem - env(safe-area-inset-left, 0px) -
+                env(safe-area-inset-right, 0px)
+            )
+          );
+          max-height: min(
+            720px,
+            calc(
+              100dvh - env(safe-area-inset-top, 0px) -
+                env(safe-area-inset-bottom, 0px) - 1.25rem
+            )
+          );
+          max-height: min(
+            760px,
+            calc(
+              100svh - env(safe-area-inset-top, 0px) -
+                env(safe-area-inset-bottom, 0px) - 1.25rem
+            )
+          );
+          padding: 3rem 1.25rem 1.5rem;
+          padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 16px));
+        }
+        .modal-close {
+          top: 12px;
+          right: 12px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .page,
+        .cover,
+        .cover-icon,
+        .cover-title,
+        .cover-sparkles span,
+        .cover-badge,
+        .confetti-piece,
+        .confetti-piece.confetti-burst,
+        .coupon,
+        .steps-progress-fill.celebrate,
+        .modal-overlay.show .modal-icon,
+        .modal-overlay.show .reveal-icon,
+        .modal-box,
+        .coupon.is-current .coupon-circ,
+        .step-dot.active,
+        .opt,
+        .steps-progress-fill,
+        #modal-body.quiz-shake {
+          animation: none !important;
+          transition-duration: 0.01ms !important;
+        }
+        .coupon:hover .coupon-ticket,
+        .coupon.is-current .coupon-ticket {
+          transform: none !important;
+        }
+        .login-gate,
+        .modal-overlay,
+        .login-card,
+        .modal-box {
+          backdrop-filter: none !important;
+          -webkit-backdrop-filter: none !important;
+        }
+        .login-gate {
+          background: linear-gradient(
+            145deg,
+            #fff5f9 0%,
+            #f3e8ff 45%,
+            #e8f4fc 100%
+          );
+        }
+        .login-card {
+          background: rgba(255, 255, 255, 0.96);
+        }
+        .modal-overlay {
+          background: rgba(80, 20, 50, 0.48);
+        }
+        .modal-box {
+          background: #fff;
+        }
+        .cover-title {
+          color: #c0386a !important;
+          background: none !important;
+        }
+        .cover-badge {
+          box-shadow: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="confetti-root" aria-hidden="true"></div>
+
+    <div
+      id="login-gate"
+      class="login-gate"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="login-title"
+    >
+      <div class="login-card">
+        <h1 id="login-title">Эрхийн бичигт нэвтрэх</h1>
+        <p class="login-lead">
+          Энэ хуудас зөвхөн чамд зориулагдсан. Доорх талбарт
+          <strong>латинаар нэрээ</strong> бичээд, нууц үгээ оруулна уу — нэвтрэх
+          нэр гэж тусдаа бичих шаардлагагүй.
+        </p>
+        <form id="login-form" autocomplete="on">
+          <div class="login-field">
+            <label for="login-name">Таны нэр (латинаар)</label>
+            <input
+              id="login-name"
+              name="displayname"
+              type="text"
+              maxlength="80"
+              autocomplete="nickname"
+              placeholder="Жишээ нь: Huurhun...😳"
+              required
+            />
+          </div>
+          <div class="login-field">
+            <label for="login-pass">Нууц үг</label>
+            <input
+              id="login-pass"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="••••"
+              required
+            />
+          </div>
+          <button type="submit" class="login-submit">Нэвтрэх</button>
+        </form>
+        <div id="login-error" class="login-error" role="alert"></div>
+      </div>
+    </div>
+
+    <div id="main-app" class="main-app" hidden>
+      <div class="page">
+        <div class="cover">
+          <div class="cover-sparkles" aria-hidden="true">
+            <span>✦</span><span>✧</span><span>✦</span><span>✧</span
+            ><span>✦</span>
+          </div>
+          <div class="cover-badge">
+            Төрсөн өдөр өнгөрсөн ч — одоо бэлэг болгож энэхүү зүйлийг хийсэн юм
+            шүү
+          </div>
+          <span class="cover-icon" id="cover-mascot" title="Гурван удаа дарвал…"
+            >🎂</span
+          >
+          <div class="cover-title">Чамд олгох эрхийн бичиг</div>
+          <p id="cover-greeting" class="cover-greeting" aria-live="polite"></p>
+          <div class="cover-sub">
+            Энэ нь жагсаалт биш —
+            <strong>надаас чамд олгож буй таван эрхийн бичиг</strong>. Доорх
+            бүрт чи яг юу хүсэж байгаагаа сонгоно; би бүгдийг нь биелүүлэхийг
+            хичэээнэ заюу.
+            <strong>Хамтдаа биелүүлж, дурсамж бүтээж зүйл</strong> гэж бодож
+            бичлээ. Нэг нэгээр нь нээгээд, цаг тааруулан ашиглаарай ✨
+          </div>
+        </div>
+
+        <div class="steps-wrap">
+          <div class="steps-progress-bar" aria-hidden="true">
+            <div class="steps-progress-fill" id="steps-progress-fill"></div>
+          </div>
+          <p class="steps-status" id="steps-status"></p>
+          <div
+            class="steps"
+            id="steps"
+            role="list"
+            aria-label="Эрхийн бичгийн алхмууд — нэг нэгээр нээгдэнэ"
+          ></div>
+          <p class="steps-hint">
+            Доош гүйлгээд эрх бүрийг үзнэ үү. Сонголт хийх бүрт дараагийх нь
+            нээгдэнэ. «Биелсэн» гэдгийг чи өөрөө тэмдэглэх болно — энэ нь бидний
+            дурсамжийг тэмдэглэх арга юм.
+          </p>
+          <p class="steps-flair" id="steps-flair" aria-hidden="true"></p>
+        </div>
+
+        <div id="coupon-list"></div>
+
+        <div class="footer">
+          Эдгээр эрх бүр чамд өгсөн амлалт — хугацаа нь бид хоёрынх. Удахгүй
+          хамтдаа хийж болох байх тийм ээ; цагаа тааруулаал эрхээ «ашиглаарай»
+          🌿<br />
+          <span style="font-size: 11px; opacity: 0.85"
+            >Өгөгдөл: энэ төхөөрөмжийн хөтчийн localStorage</span
+          >
+          <div class="footer-logout-wrap">
+            <button type="button" class="footer-logout" id="btn-logout">
+              Гарах (дахин нэвтрэх)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="modal">
+      <div class="modal-box">
+        <button class="modal-close" id="mclose">✕</button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <div
+      class="save-toast toast-compact"
+      id="save-toast"
+      role="status"
+      aria-live="polite"
+    >
+      ✓ Эрхийн бичгийн явц хадгалагдлаа
+    </div>
+
+    <script>
+      const AUTH_PASS = "Tsas";
+      const STORAGE_NAME_KEY = "birthday_user_name";
+      const SESSION_AUTH_KEY = "birthday_auth_v1";
+      const SESSION_CONFETTI_KEY = "birthday_confetti_session";
+      const LOGIN_HINT_WRONG =
+        "Нууц үг таарахгүй байна. Дохио: бид хоёр анх уулзсан тэр өдөр гадаа юу орсон билээ? Тэр өдрийг санаад дахин оролдоорой.";
+
+      const COUPONS = [
+        {
+          bg: "#FFF0F7",
+          bg2: "#FFD6EA",
+          tc: "#C0386A",
+          icon: "🎭",
+          title: "Урлагтай нэг орой",
+          desc: "Чи энэ эрхийг ашиглаад надтай нэг гоё орой төлөвлөж болно. Театр, кино, live шоу эсвэл гэртээ үзэх — аль нь ч байсан болно. Билет, юм уух, vibe-ийг нь би даая. Чи зөвхөн mood-оо сонго.",
+          choiceLine:
+            "Чи «{choice}»-г сонгосон — тэгэхээр тэр vibe-тай нэг оройг хамт хийе.",
+          q: "Ямар төрлийн орой чамд илүү таалагддаг вэ?",
+          qSub: "Сонголт чинь бидний оройн vibe болно.",
+          opts: [
+            "Театр, музей, соёл түүх",
+            "Кино — кинотеатр эсвэл гэртээ",
+            "Live шоу, stand-up",
+            "Series / movie marathon",
+          ],
+        },
+        {
+          bg: "#FFF5F8",
+          bg2: "#FFD6E5",
+          tc: "#A82055",
+          icon: "💌",
+          title: "Жижиг хэрнээ утгатай",
+          desc: "Энэ эрхээр чи надаас нэг дурсамжтай, бага зэрэг personal зүйл авна. Том биш ч удаан санаанд үлдэх юм. Би бэлдэнэ, чи мэдрэнэ.",
+          choiceLine:
+            "Чи «{choice}»-г сонгосон — тэр хэлбэрээр чамд зориулж хийе.",
+          q: "Чамд ийм төрлийн зүйлсээс аль нь илүү таалагддаг вэ?",
+          qSub: "Энэ нь яг юу бэлдэхийг шийднэ.",
+          opts: [
+            "Гар бичмэл захиа + жижиг сюрприз",
+            "Зураг, дурсамж цуглуулах",
+            "Жижиг tradition эхлүүлэх",
+            "Чамд зориулсан list (10 зүйл гэх мэт)",
+          ],
+        },
+        {
+          bg: "#FFF8EC",
+          bg2: "#FFE5B0",
+          tc: "#A0640A",
+          icon: "🍜",
+          title: "Амттаны өдөр",
+          desc: "Чи энэ эрхээр надтай нэг өдөр хоол, амтат тойрсон plan хийж болно. Гэрт хийж идэх үү, гадуур explore хийх үү — чиний сонголт. Би бүх зохион байгуулалтыг нь даана.",
+          choiceLine:
+            "Чи «{choice}»-г сонгосон — тэр чиглэлээр нэг амттай өдөр хийе.",
+          q: "Ямар байдлаар хооллох нь илүү сонирхолтой вэ?",
+          qSub: "Энэ нь бидний plan болно.",
+          opts: [
+            "Гэрт хамт cooking",
+            "Street food tour",
+            "Ресторан (чи сонгоно)",
+            "Олон газар дамжсан food day",
+          ],
+        },
+        {
+          bg: "#F3F0FF",
+          bg2: "#DDD6FE",
+          tc: "#5B21B6",
+          icon: "📖",
+          title: "Удаан тайван цаг",
+          desc: "Энэ эрхээр бид яарахгүй, зүгээр хамт байх цаг гаргана. Ном, podcast, эсвэл зүгээр ярилцах — чиний хүссэнээр.",
+          choiceLine:
+            "Чи «{choice}»-г сонгосон — тэр vibe-аар хамт цаг өнгөрөөе.",
+          q: "Чи яаж амрах дуртай вэ?",
+          qSub: "Сонголт чинь бидний тайван цагийг тодорхойлно.",
+          opts: [
+            "Номын дэлгүүр / хамт унших",
+            "Podcast / deep talk",
+            "Зүгээр сууж ярилцах",
+            "Хамт бичих (журнал гэх мэт)",
+          ],
+        },
+        {
+          bg: "#E8F7F4",
+          bg2: "#B8E8DD",
+          tc: "#0D5C4D",
+          icon: "🌿",
+          title: "🌿 Агаарт явах өдөр",
+          desc: "Чи энэ эрхийг ашиглаад надтай хамт гадуур гарч, толгойгоо амраах нэг өдөр хийж болно. Хот дотор ч бай, гадна ч бай — гол нь хамт байх.",
+          choiceLine: "Чи «{choice}»-г сонгосон — тэр газар руу хамт явъя.",
+          q: "Чамд аль орчин илүү тухтай санагддаг вэ?",
+          qSub: "Энэ нь бидний хаашаа явахыг шийднэ.",
+          opts: [
+            "Парк, зүгээр алхах",
+            "Нуур, усны ойролцоо",
+            "Уултай, ой мод",
+            "Хотоос гаднах аялал",
+          ],
+        },
+      ];
+
+      function pick(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function escapeHtml(s) {
+        if (s == null || s === "") return "";
+        const d = document.createElement("div");
+        d.textContent = String(s);
+        return d.innerHTML;
+      }
+
+      function formatChoiceLine(c, idx) {
+        const label =
+          c.opts && typeof idx === "number" && c.opts[idx] != null
+            ? c.opts[idx]
+            : null;
+        const tpl =
+          c.choiceLine ||
+          "Эрхийн дагуу чиний сонголт: «{choice}» — цагаа тааруулан хамтдаа биелүүлье.";
+        return label ? tpl.replace(/\{choice\}/g, label) : "";
+      }
+
+      const QUIP_AFTER_CHOICE = [
+        "Эрх чинь тодорчихлоо — одоо зөвхөн хэрэгжүүлэх л үлдлээ ✨",
+        "Ингэж сонгоход л энэ бичиг утга төгөлдөр боллоо 😉",
+        "Чиний сонголт — миний амлалтын нэг хэсэг 🎪",
+        "Дараагийн эрх руу нэг алхам 🎉",
+      ];
+      const STEPS_FLAIR_LINES = [
+        "Эрх бүрт хамтын дурсамж нуугдаж байна 🎭",
+        "Нэг нэгээр нь нээгээд явбал бичиг бүр гэрэлтэнэ ✨",
+        "Энэ нь купон биш — чамд олгосон бэлэг 🎁",
+        "Сонголтоо «Дэлгэрэнгүй»-ээр хүссэн үедээ өөрчилж болно 😉",
+        "Өнөөдөр дурсамжийнхаа эхлэллийг эхлүүлий 🌟",
+      ];
+      const REVEAL_FLAVORS = [
+        "Энэ эрхийг би бичсэн — цаг боломж таарахаар хамтдаа биелүүлцгээе 💌",
+        "Гарын үсэг, тамга байхгүй ч сэтгэлээрээ гэрээ байгуулсан гэж үзээрэй ✍️",
+        "Чи энэ талаар надаас шаардах эрхтэй; би татгалзахгүй 😄",
+        "Дурсамж болгоё — чи цагаа заагаад, би очино 🙌",
+      ];
+      const QUIZ_BADGE_EMOJI = ["🎯", "🧠", "✨", "🎪", "💫", "🔮"];
+
+      let state = { unlocked: 0, used: [], choices: {}, notes: {} };
+      try {
+        const saved = localStorage.getItem("birthday_coupons_v1");
+        if (saved) {
+          const o = JSON.parse(saved);
+          state = {
+            unlocked: typeof o.unlocked === "number" ? o.unlocked : 0,
+            used: Array.isArray(o.used) ? o.used : [],
+            choices:
+              o.choices && typeof o.choices === "object" ? o.choices : {},
+            notes: o.notes && typeof o.notes === "object" ? o.notes : {},
+          };
+        }
+      } catch (e) {}
+
+      function applyGreeting() {
+        const el = document.getElementById("cover-greeting");
+        if (!el) return;
+        const n = (localStorage.getItem(STORAGE_NAME_KEY) || "").trim();
+        el.textContent = n ? "Сайн байна уу, " + n + " 💕" : "";
+      }
+
+      function saveCouponNote(i) {
+        const ta = document.getElementById("reveal-note-" + i);
+        if (!ta) return;
+        if (!state.notes) state.notes = {};
+        state.notes[i] = String(ta.value || "").trim();
+        save();
+        flashFunToast("✓ Тэмдэглэл хадгалагдлаа", 2000);
+      }
+
+      let saveToastTimer = null;
+      const TOAST_DEFAULT = "✓ Эрхийн бичгийн явц хадгалагдлаа";
+
+      function toastSetCompact(el, compact) {
+        if (!el) return;
+        el.classList.toggle("toast-compact", !!compact);
+      }
+
+      function flashSaveToast() {
+        const t = document.getElementById("save-toast");
+        if (!t) return;
+        clearTimeout(saveToastTimer);
+        t.textContent = TOAST_DEFAULT;
+        toastSetCompact(t, true);
+        t.classList.add("show");
+        saveToastTimer = setTimeout(() => {
+          t.classList.remove("show");
+        }, 2000);
+      }
+
+      function flashFunToast(msg, ms) {
+        const t = document.getElementById("save-toast");
+        if (!t) return;
+        clearTimeout(saveToastTimer);
+        const m = String(msg || "");
+        t.textContent = m;
+        toastSetCompact(t, m.length < 52 && !m.includes("\n"));
+        t.classList.add("show");
+        saveToastTimer = setTimeout(() => {
+          t.classList.remove("show");
+          t.textContent = TOAST_DEFAULT;
+          toastSetCompact(t, true);
+        }, ms || 2400);
+      }
+
+      function hintLockedCoupon(i) {
+        const next = state.unlocked + 1;
+        flashFunToast(
+          "Эрх №" +
+            (i + 1) +
+            " одоогоор түгжигдсэн 🔒 Эхлээд «Эрх №" +
+            next +
+            "»-ийг нээгээд дараа нь энд ирнэ үү.",
+          3400,
+        );
+      }
+
+      function setupCouponListToasts() {
+        const list = document.getElementById("coupon-list");
+        if (!list || list.dataset.toastBound === "1") return;
+        list.dataset.toastBound = "1";
+        list.addEventListener("click", function (e) {
+          const ticket = e.target.closest(".coupon-ticket-locked");
+          if (!ticket || !list.contains(ticket)) return;
+          const raw = ticket.getAttribute("data-locked-idx");
+          if (raw == null || raw === "") return;
+          hintLockedCoupon(Number(raw));
+        });
+        list.addEventListener("keydown", function (e) {
+          const t = e.target;
+          if (!t || !t.classList.contains("coupon-ticket-locked")) return;
+          if (e.key !== "Enter" && e.key !== " ") return;
+          e.preventDefault();
+          const raw = t.getAttribute("data-locked-idx");
+          if (raw == null || raw === "") return;
+          hintLockedCoupon(Number(raw));
+        });
+      }
+
+      function celebrateProgress() {
+        const f = document.getElementById("steps-progress-fill");
+        if (!f) return;
+        f.classList.remove("celebrate");
+        void f.offsetWidth;
+        f.classList.add("celebrate");
+        setTimeout(() => f.classList.remove("celebrate"), 750);
+      }
+
+      function miniConfettiBurst() {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+          return;
+        const root = document.getElementById("confetti-root");
+        if (!root) return;
+        const colors = [
+          "#f472b6",
+          "#fbbf24",
+          "#34d399",
+          "#60a5fa",
+          "#fb7185",
+          "#e879f9",
+        ];
+        const burst = [];
+        for (let i = 0; i < 22; i++) {
+          const el = document.createElement("span");
+          el.className = "confetti-piece confetti-burst";
+          el.style.left = 42 + Math.random() * 16 + "%";
+          el.style.background = colors[i % colors.length];
+          el.style.setProperty("--drift", Math.random() * 120 - 60 + "px");
+          root.appendChild(el);
+          burst.push(el);
+        }
+        setTimeout(() => burst.forEach((e) => e.remove()), 1100);
+      }
+
+      function save() {
+        try {
+          localStorage.setItem("birthday_coupons_v1", JSON.stringify(state));
+          flashSaveToast();
+        } catch (e) {}
+      }
+
+      function renderSteps() {
+        const el = document.getElementById("steps");
+        const fill = document.getElementById("steps-progress-fill");
+        const status = document.getElementById("steps-status");
+        const n = COUPONS.length;
+        const pct = Math.min(100, Math.round((state.unlocked / n) * 100));
+        if (fill) fill.style.width = pct + "%";
+        if (status) {
+          if (state.unlocked >= n) {
+            status.textContent =
+              "Таван эрх бүгд нээгдлээ — одоо зөвхөн хамтдаа биелүүлэх л үлдлээ 🎂✨";
+          } else {
+            const cur = COUPONS[state.unlocked];
+            status.innerHTML =
+              "Дараа — <strong>" +
+              (state.unlocked + 1) +
+              "</strong> / " +
+              n +
+              " · «" +
+              cur.title +
+              "» · сонголт";
+          }
+        }
+        el.innerHTML = "";
+        COUPONS.forEach((_, i) => {
+          if (i > 0) {
+            const ln = document.createElement("div");
+            ln.className = "step-line" + (i <= state.unlocked ? " done" : "");
+            el.appendChild(ln);
+          }
+          const d = document.createElement("div");
+          d.className =
+            "step-dot" +
+            (i < state.unlocked
+              ? " done"
+              : i === state.unlocked
+                ? " active"
+                : "");
+          d.textContent = i < state.unlocked ? "✓" : i + 1;
+          d.setAttribute("role", "listitem");
+          d.setAttribute(
+            "aria-label",
+            i < state.unlocked
+              ? "Алхам " + (i + 1) + " дууссан"
+              : i === state.unlocked
+                ? "Одоогийн эрх — алхам " + (i + 1)
+                : "Алхам " + (i + 1) + " — түгжигдсэн",
+          );
+          el.appendChild(d);
+        });
+        requestAnimationFrame(() => {
+          const active = el.querySelector(".step-dot.active");
+          if (active)
+            active.scrollIntoView({
+              inline: "center",
+              block: "nearest",
+              behavior: "smooth",
+            });
+        });
+      }
+
+      function renderCoupons() {
+        const el = document.getElementById("coupon-list");
+        el.innerHTML = "";
+
+        COUPONS.forEach((c, i) => {
+          const wrap = document.createElement("div");
+          const used = state.used.includes(i);
+          const unlocked = i < state.unlocked;
+          const current = i === state.unlocked;
+          const isFocus = current;
+          wrap.className =
+            "coupon" +
+            (isFocus ? " is-current" : "") +
+            (used ? " used-card" : "");
+          wrap.style.setProperty("--stagger", i * 0.07 + "s");
+
+          const serial = "NO · BDY-" + String(10011 + i * 17).slice(-5);
+          const starsHtml =
+            '<div class="ticket-stub-stars" aria-hidden="true">' +
+            Array.from({ length: 5 }, () => "<span>★</span>").join("") +
+            "</div>";
+
+          if (i > state.unlocked) {
+            wrap.style.background = "transparent";
+            wrap.innerHTML = `
+      <div class="coupon-ticket coupon-ticket-locked" style="--stub-accent:#9586a8;" data-locked-idx="${i}" role="button" tabindex="0" aria-label="Түгжигдсэн эрх. Дарвал тайлбар гарна.">
+        <div class="ticket-main ticket-main-locked">
+          <div class="ticket-frame" style="background:rgba(255,255,255,.4);">
+            <div class="coupon-locked-inner">
+              <span class="lock-ico" aria-hidden="true">🔒</span>
+              <span class="lock-txt">Эрх №${i + 1} түгжигдсэн — эхлээд өмнөх эрхүүдээ нээгээрэй.</span>
+            </div>
+          </div>
+        </div>
+        <aside class="ticket-stub ticket-stub-locked" aria-label="Түгжигдсэн">
+          ${starsHtml}
+          <span class="ticket-stub-label">Эрх</span>
+          <span class="ticket-stub-seq">${String(i + 1).padStart(2, "0")}</span>
+          <span class="ticket-stub-mark" aria-hidden="true">🔒</span>
+        </aside>
+      </div>`;
+            el.appendChild(wrap);
+            return;
+          }
+
+          wrap.style.background = "transparent";
+          const ribbon = isFocus
+            ? `<div class="coupon-ribbon" style="color:${c.tc};">Дараагийн эрх</div>`
+            : "";
+          const fulfillBadge = used
+            ? `<span class="coupon-fulfill-badge done" aria-label="Эрх биелсэн">Биелсэн</span>`
+            : `<span class="coupon-fulfill-badge pending" style="border-color:${c.tc};color:${c.tc};" aria-label="Эрх хараахан биелээгүй">Биелээгүй</span>`;
+
+          let btnHtml = "";
+          if (current) {
+            btnHtml = `<button type="button" class="coupon-btn" style="background:${c.tc};" onclick="openQuiz(${i})">✨ Эрх үүсгэх</button>`;
+          } else {
+            btnHtml = `<button type="button" class="coupon-btn" style="background:${c.tc};" onclick="openReveal(${i})">📜 Эрхийн бичгийг унших</button>
+            <button type="button" class="coupon-btn coupon-btn-secondary" style="color:${c.tc};border:2px solid ${c.tc};background:transparent;" onclick="toggleCouponFulfilled(${i})">${used ? "↩ Биелээгүй гэж тохируулах" : "✓ Биелсэн гэж тэмдэглэх"}</button>`;
+          }
+
+          const stubMark = used ? "✓" : unlocked ? "✦" : "○";
+          const unlockedGlow =
+            i < state.unlocked ? " coupon-ticket-unlocked" : "";
+          const showNoteCard = i < state.unlocked;
+          let noteCardHtml = "";
+          if (showNoteCard) {
+            const rawNote =
+              state.notes && state.notes[i] != null
+                ? String(state.notes[i]).trim()
+                : "";
+            noteCardHtml =
+              '<div class="coupon-note-card" style="border-color:' +
+              c.tc +
+              ';">' +
+              '<div class="coupon-note-title" style="color:' +
+              c.tc +
+              ';">Чиний тэмдэглэл</div>' +
+              '<div class="coupon-note-body">' +
+              (rawNote
+                ? escapeHtml(rawNote)
+                : '<span class="coupon-note-empty">«Эрхийн бичгийг унших» цонхоос тайлбар нэмнэ үү</span>') +
+              "</div></div>";
+          }
+
+          wrap.innerHTML = `
+      <div class="coupon-ticket${unlockedGlow}" style="--stub-accent:${c.tc};">
+        <div class="ticket-main" style="background:linear-gradient(152deg, ${c.bg} 0%, ${c.bg2} 52%, ${c.bg} 100%);">
+          <div class="ticket-frame">
+            ${ribbon}
+            ${fulfillBadge}
+            <div class="ticket-row">
+              <div class="coupon-circ" style="background:${c.bg2};">${c.icon}</div>
+              <div class="ticket-copy">
+                <div class="coupon-head-row">
+                  <div class="coupon-num" style="color:${c.tc};">Эрх №${i + 1}</div>
+                  <span class="coupon-serial" style="color:${c.tc};">${serial}</span>
+                </div>
+                <div class="coupon-title" style="color:${c.tc};">${c.title}</div>
+                <div class="coupon-desc" style="color:${c.tc};">${c.desc}</div>
+                ${noteCardHtml}
+              </div>
+            </div>
+            <div class="ticket-foot">
+              <span class="coupon-status" style="color:${c.tc};">
+                ${used ? "Эрх биелсэн (чиний тэмдэг)" : unlocked ? "Нээгдсэн — эрхийн агуулга хадгалагдсан" : "Эрхийн агуулга боломжгүй"}
+              </span>
+              <div class="ticket-btns">${btnHtml}</div>
+            </div>
+          </div>
+        </div>
+        <aside class="ticket-stub" aria-label="Эрхийн хуудас">
+          ${starsHtml}
+          <span class="ticket-stub-label">Эрх</span>
+          <span class="ticket-stub-seq">${String(i + 1).padStart(2, "0")}</span>
+          <span class="ticket-stub-mark" title="Төлөв">${stubMark}</span>
+        </aside>
+      </div>
+      ${used ? `<div class="used-stamp" style="border-color:${c.tc};color:${c.tc};">ЭРХ БИЕЛСЭН</div>` : ""}
+    `;
+          el.appendChild(wrap);
+        });
+      }
+
+      function showModal(html) {
+        const modal = document.getElementById("modal");
+        const mb = document.getElementById("modal-body");
+        if (!mb || !modal) return;
+        mb.classList.remove("quiz-shake");
+        mb.innerHTML = html;
+        modal.classList.add("show");
+        document.documentElement.style.overflow = "hidden";
+        document.body.style.overflow = "hidden";
+        const box = modal.querySelector(".modal-box");
+        const resetScroll = () => {
+          if (box) box.scrollTop = 0;
+        };
+        resetScroll();
+        requestAnimationFrame(() => {
+          resetScroll();
+          requestAnimationFrame(resetScroll);
+        });
+        [80, 240].forEach((ms) => setTimeout(resetScroll, ms));
+      }
+      function hideModal() {
+        const modal = document.getElementById("modal");
+        if (modal) modal.classList.remove("show");
+        document.documentElement.style.overflow = "";
+        document.body.style.overflow = "";
+        renderSteps();
+        renderCoupons();
+      }
+      document.getElementById("mclose").onclick = hideModal;
+      document.getElementById("modal").onclick = (e) => {
+        if (!e.target.closest(".modal-box")) hideModal();
+      };
+
+      function openQuiz(i) {
+        if (i !== state.unlocked) {
+          flashFunToast(
+            i < state.unlocked
+              ? "Энэ эрх аль хэдийн нээгдсэн — «Эрхийн бичгийг унших» товчоор орно уу 📜"
+              : "Эхлээд одоогийн эрхээ нээгээрэй — дараалал чухал ✨",
+            2800,
+          );
+          return;
+        }
+        const c = COUPONS[i];
+        const letter = (j) => String.fromCharCode(65 + j);
+        const hintText =
+          "Аль ч сонголт чинийх — энэ нь эрхийнхээ агуулгыг тодорхойлно. Зөв буруу гэж байхгүй.";
+        const badgeEmoji = pick(QUIZ_BADGE_EMOJI);
+        const optsHtml = c.opts
+          .map(
+            (o, j) =>
+              `<button type="button" class="opt" style="animation-delay:${0.07 * j}s" data-idx="${j}" onclick="checkAnswer(${i},${j})"><span class="opt-key">${letter(j)}</span><span class="opt-txt">${o}</span></button>`,
+          )
+          .join("");
+        showModal(`
+    <span class="modal-icon">${c.icon}</span>
+    <span class="quiz-badge" style="background:${c.bg2};color:${c.tc};">${i + 1} · Эрхийн дугаар ${badgeEmoji}</span>
+    <div class="modal-q">${c.q}</div>
+    <div class="modal-q-sub">${c.qSub}</div>
+    <div class="modal-hint" style="color:${c.tc};border-left:3px solid ${c.tc};background:rgba(255,255,255,.72)">${hintText}</div>
+    <div class="quiz-opts">${optsHtml}</div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+  `);
+      }
+
+      function checkAnswer(ci, chosen) {
+        const btns = document.querySelectorAll(".opt");
+        const fb = document.getElementById("quiz-feedback");
+        if (fb) {
+          fb.textContent = "";
+          fb.classList.remove("ok");
+        }
+        btns.forEach((b) => {
+          b.disabled = true;
+          b.classList.remove("ok", "no");
+        });
+        btns[chosen].classList.add("ok");
+        if (fb) {
+          fb.textContent = pick(QUIP_AFTER_CHOICE);
+          fb.classList.add("ok");
+        }
+        miniConfettiBurst();
+        state.choices[ci] = chosen;
+        if (ci === state.unlocked) {
+          state.unlocked = ci + 1;
+          renderSteps();
+          celebrateProgress();
+        }
+        save();
+        setTimeout(() => openReveal(ci), 680);
+      }
+
+      function openReveal(i) {
+        if (i < 0 || i >= COUPONS.length) return;
+        if (i >= state.unlocked) {
+          flashFunToast(
+            "Энэ эрхийн бичгийг уншихын өмнө түгжээг нээгээрэй 🔒",
+            2800,
+          );
+          return;
+        }
+        const c = COUPONS[i];
+        const revealNote = pick(REVEAL_FLAVORS);
+        const idx = state.choices[i];
+        let choiceBlock = "";
+        if (idx != null && c.opts && c.opts[idx] != null) {
+          choiceBlock = `<p class="reveal-choice">${formatChoiceLine(c, idx)}</p>`;
+        } else if (i < state.unlocked) {
+          choiceBlock = `<p class="reveal-choice" style="border-style:solid;opacity:.92">Эрхийн сонголт хадгалагдаагүй — доорхоос сонгоорой.</p>`;
+        }
+        const fulfilled = state.used.includes(i);
+        const mainToggleLabel = fulfilled
+          ? "← Биелээгүй гэж тохируулах"
+          : "✓ Биелсэн гэж тэмдэглэх (өөрөө)";
+        const hasChoice = idx != null && c.opts && c.opts[idx] != null;
+        const choiceAgainLabel = hasChoice
+          ? "Эрхийн агуулга өөрчлөх"
+          : "Эрхийн агуулга оруулах";
+        const existingNote =
+          state.notes && state.notes[i] != null ? String(state.notes[i]) : "";
+        showModal(`
+    <p style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;opacity:0.58;text-align:center;margin:0 0 6px;font-weight:700;">Эрхийн бичиг · ${i + 1} / ${COUPONS.length}</p>
+    <span class="reveal-icon">${c.icon}</span>
+    <div class="reveal-title" style="color:${c.tc};">${c.title}</div>
+    <div class="reveal-desc">${c.desc}</div>
+    ${choiceBlock}
+    <p class="reveal-belated">${revealNote}</p>
+    <div class="reveal-note-section">
+      <label class="reveal-note-label" for="reveal-note-${i}">Эрх ашиглах үеийн тэмдэглэл (заавал биш)</label>
+      <textarea id="reveal-note-${i}" class="reveal-note-input" maxlength="1200" placeholder="Огноо, газар, санаа, хамт өнгөрүүлсэн мөч…">${escapeHtml(existingNote)}</textarea>
+      <button type="button" class="btn-note-save" style="background:${c.tc};" onclick="saveCouponNote(${i})">Тэмдэглэл хадгалах</button>
+    </div>
+  `);
+      }
+
+      function toggleCouponFulfilled(i) {
+        const ix = state.used.indexOf(i);
+        const nowUsed = ix < 0;
+        if (ix >= 0) state.used.splice(ix, 1);
+        else state.used.push(i);
+        save();
+        hideModal();
+        flashFunToast(
+          nowUsed
+            ? "«Биелсэн» гэж тэмдэглэлээ — хамтдаа дурсамж үлдээнэ ✓"
+            : "Төлөвийг «биелээгүй» болгосон — дахин тэмдэглэж болно",
+          2600,
+        );
+      }
+
+      function runWelcomeConfetti() {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+          return;
+        const root = document.getElementById("confetti-root");
+        if (!root) return;
+        const colors = [
+          "#f472b6",
+          "#e879f9",
+          "#fbbf24",
+          "#34d399",
+          "#60a5fa",
+          "#fb7185",
+          "#c084fc",
+        ];
+        for (let i = 0; i < 44; i++) {
+          const el = document.createElement("span");
+          el.className = "confetti-piece";
+          el.style.left = Math.random() * 100 + "vw";
+          el.style.background = colors[i % colors.length];
+          el.style.animationDuration = 2.5 + Math.random() * 2.2 + "s";
+          el.style.animationDelay = Math.random() * 0.5 + "s";
+          el.style.setProperty("--drift", Math.random() * 160 - 80 + "px");
+          root.appendChild(el);
+        }
+        setTimeout(() => {
+          root.innerHTML = "";
+        }, 5600);
+      }
+
+      function tryWelcomeConfetti() {
+        if (sessionStorage.getItem(SESSION_CONFETTI_KEY) === "1") return;
+        sessionStorage.setItem(SESSION_CONFETTI_KEY, "1");
+        runWelcomeConfetti();
+      }
+
+      function setupCoverMascotEgg() {
+        let tap = 0,
+          tapTimer;
+        const el = document.getElementById("cover-mascot");
+        if (!el) return;
+        el.addEventListener("click", () => {
+          tap++;
+          clearTimeout(tapTimer);
+          tapTimer = setTimeout(() => {
+            tap = 0;
+          }, 700);
+          if (tap >= 3) {
+            tap = 0;
+            flashFunToast(
+              "🎂 Нууц түвшин! Энэ бичиг чинийх — эрхээ сануулъя.",
+              3200,
+            );
+          }
+        });
+      }
+
+      (function initAuthAndApp() {
+        setupCouponListToasts();
+        const gate = document.getElementById("login-gate");
+        const app = document.getElementById("main-app");
+        const form = document.getElementById("login-form");
+        const errEl = document.getElementById("login-error");
+        const nameInput = document.getElementById("login-name");
+
+        if (nameInput) {
+          const saved = localStorage.getItem(STORAGE_NAME_KEY);
+          if (saved) nameInput.value = saved;
+        }
+
+        if (form) {
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            if (errEl) {
+              errEl.classList.remove("show");
+              errEl.textContent = "";
+            }
+            const name = nameInput ? nameInput.value.trim() : "";
+            const passEl = document.getElementById("login-pass");
+            const pass = passEl ? passEl.value : "";
+            if (!name) {
+              if (errEl) {
+                errEl.textContent = "Нэрээ (латинаар) оруулна уу.";
+                errEl.classList.add("show");
+              }
+              return;
+            }
+            if (pass !== AUTH_PASS) {
+              if (errEl) {
+                errEl.textContent = LOGIN_HINT_WRONG;
+                errEl.classList.add("show");
+              }
+              return;
+            }
+            localStorage.setItem(STORAGE_NAME_KEY, name);
+            sessionStorage.setItem(SESSION_AUTH_KEY, "1");
+            if (gate) gate.hidden = true;
+            if (app) app.hidden = false;
+            applyGreeting();
+            renderSteps();
+            renderCoupons();
+            tryWelcomeConfetti();
+          });
+        }
+
+        const btnOut = document.getElementById("btn-logout");
+        if (btnOut) {
+          btnOut.addEventListener("click", function () {
+            sessionStorage.removeItem(SESSION_AUTH_KEY);
+            sessionStorage.removeItem(SESSION_CONFETTI_KEY);
+            location.reload();
+          });
+        }
+
+        if (sessionStorage.getItem(SESSION_AUTH_KEY) === "1") {
+          if (gate) gate.hidden = true;
+          if (app) app.hidden = false;
+          applyGreeting();
+          renderSteps();
+          renderCoupons();
+          tryWelcomeConfetti();
+        }
+      })();
+
+      const flairEl = document.getElementById("steps-flair");
+      if (flairEl) flairEl.textContent = pick(STEPS_FLAIR_LINES);
+      setupCoverMascotEgg();
+    </script>
+  </body>
+</html>
