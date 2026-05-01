@@ -1095,8 +1095,68 @@
         transform: translateY(-3px);
       }
       .coupon.used-card .coupon-ticket {
-        opacity: 0.93;
-        filter: saturate(0.9);
+        opacity: 1;
+        filter: saturate(1.03);
+        border-color: rgba(34, 197, 94, 0.32);
+        box-shadow:
+          0 16px 50px rgba(22, 163, 74, 0.18),
+          0 4px 14px rgba(22, 163, 74, 0.08),
+          inset 0 1px 0 rgba(255, 255, 255, 0.62);
+      }
+      .coupon.used-card .ticket-main {
+        background: linear-gradient(
+          152deg,
+          #ecfdf3 0%,
+          #d9fbe8 52%,
+          #ecfdf3 100%
+        ) !important;
+      }
+      .coupon.used-card .ticket-frame {
+        background: rgba(255, 255, 255, 0.62);
+        border-color: rgba(34, 197, 94, 0.26);
+      }
+      .coupon.used-card .ticket-foot {
+        border-top-color: rgba(22, 163, 74, 0.26);
+      }
+      .coupon.used-card .ticket-stub {
+        background: linear-gradient(
+          185deg,
+          rgba(240, 253, 244, 0.98) 0%,
+          rgba(220, 252, 231, 1) 45%,
+          rgba(196, 241, 214, 1) 100%
+        );
+      }
+      .coupon.used-card .ticket-stub-label,
+      .coupon.used-card .ticket-stub-seq,
+      .coupon.used-card .ticket-stub-stars,
+      .coupon.used-card .ticket-stub-mark,
+      .coupon.used-card .coupon-num,
+      .coupon.used-card .coupon-serial,
+      .coupon.used-card .coupon-title,
+      .coupon.used-card .coupon-desc,
+      .coupon.used-card .coupon-status {
+        color: #166534 !important;
+      }
+      .coupon.used-card .coupon-note-card {
+        background: rgba(255, 255, 255, 0.78);
+        border-color: rgba(22, 163, 74, 0.4) !important;
+      }
+      .coupon.used-card .coupon-note-title {
+        color: #166534 !important;
+      }
+      .coupon.used-card .coupon-btn {
+        background: linear-gradient(135deg, #16a34a, #22c55e) !important;
+        color: #fff !important;
+      }
+      .coupon.used-card .coupon-btn.coupon-btn-secondary {
+        background: rgba(220, 252, 231, 0.95) !important;
+        border: 2px solid rgba(22, 163, 74, 0.55) !important;
+        color: #166534 !important;
+      }
+      .coupon.used-card .used-stamp {
+        border-color: #16a34a !important;
+        color: #166534 !important;
+        background: rgba(240, 253, 244, 0.88) !important;
       }
       .coupon-ticket-locked {
         border-color: rgba(0, 0, 0, 0.06);
@@ -1690,11 +1750,10 @@
           <p id="cover-greeting" class="cover-greeting" aria-live="polite"></p>
           <div class="cover-sub">
             Энэ нь жагсаалт биш —
-            <strong>надаас чамд олгож буй таван эрхийн бичиг</strong>. Доорх
-            бүрт чи яг юу хүсэж байгаагаа сонгоно; би бүгдийг нь биелүүлэхийг
-            хичэээнэ заюу.
-            <strong>Хамтдаа биелүүлж, дурсамж бүтээж зүйл</strong> гэж бодож
-            бичлээ. Нэг нэгээр нь нээгээд, цаг тааруулан ашиглаарай ✨
+            <strong>надаас чамд өгч буй таван эрхийн бичиг</strong>. Доорх бүрт
+            чи яг юу хүсэж байгаагаа сонгоорой; би бүгдийг нь биелүүлэхийг
+            хичэээнэ заюу. <strong>Хамтдаа биелүүлж, дурсамж бүтээе</strong> гэж
+            бодож хийлээ. Нэг нэгээр нь нээгээд, цагаа товлоод ашиглаарай ✨
           </div>
         </div>
 
@@ -1723,9 +1782,9 @@
           Эдгээр эрх бүр чамд өгсөн амлалт — хугацаа нь бид хоёрынх. Удахгүй
           хамтдаа хийж болох байх тийм ээ; цагаа тааруулаал эрхээ «ашиглаарай»
           🌿<br />
-          <span style="font-size: 11px; opacity: 0.85"
+          <!-- <span style="font-size: 11px; opacity: 0.85"
             >Өгөгдөл: энэ төхөөрөмжийн хөтчийн localStorage</span
-          >
+          > -->
           <div class="footer-logout-wrap">
             <button type="button" class="footer-logout" id="btn-logout">
               Гарах (дахин нэвтрэх)
@@ -1889,8 +1948,8 @@
       const REVEAL_FLAVORS = [
         "Энэ эрхийг би бичсэн — цаг боломж таарахаар хамтдаа биелүүлцгээе 💌",
         "Гарын үсэг, тамга байхгүй ч сэтгэлээрээ гэрээ байгуулсан гэж үзээрэй ✍️",
-        "Чи энэ талаар надаас шаардах эрхтэй; би татгалзахгүй 😄",
-        "Дурсамж болгоё — чи цагаа заагаад, би очино 🙌",
+        "Чи энэ эрхийн талаас надаас шаардах эрхтэй; би татгалзахгүй ээ 😄",
+        "Дурсамж болгоё — чи цагаа заагаад, би биелүүлнэ 🙌",
       ];
       const QUIZ_BADGE_EMOJI = ["🎯", "🧠", "✨", "🎪", "💫", "🔮"];
 
